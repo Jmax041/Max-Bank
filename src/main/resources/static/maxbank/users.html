@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Users</title>
+    <link rel="stylesheet" href="navigationStyles.css">
+    <link rel="stylesheet" href="usersStyles.css">
+</head>
+<body>
+
+<div class="nav-container">
+    <button id="homeButton" onclick="goHome()">Home</button>
+
+    <!-- USER Buttons -->
+    <!-- <button id="depositButton">Deposit</button> -->
+    <!-- <button id="withdrawButton">Withdraw</button> -->
+    <button id="balanceButton" onclick="balance()">Balance</button>
+    <button id="transactionsButton" onclick="transactions()">Transactions</button>
+    <button id="sendMoneyButton" onclick="searchRecipient()">Send Money</button>
+
+    <!-- ADMIN Buttons -->
+    <button id="allUsersButton" onclick="users()">All Users</button>
+    <button id="allTransactionsButton" onclick="transactions()">All Transactions</button>
+
+    <button class="changePassButton" onclick="password()">Change Password</button>
+    <button class="logout-button" onclick="logout()">Logout</button>
+</div>
+
+<div class="users-container">
+    <h2>List of Users</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Username</th>
+            <th>Full name</th>
+        </tr>
+        </thead>
+        <tbody id="usersTableBody">
+        <!-- Data will be inserted here -->
+        </tbody>
+        <p>Total Records:<span id="totalRecords"></span></p>
+    </table>
+
+    <div class="pagination" id="paginationContainer">
+        <button id="prevPage">Previous</button>
+        <div id="pageNumbers" class="page-numbers"></div>
+        <button id="nextPage">Next</button>
+    </div>
+</div>
+
+<script src="navigationScript.js"></script>
+<script src="usersScript.js"></script>
+</body>
+</html>

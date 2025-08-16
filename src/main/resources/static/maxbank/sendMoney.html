@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Send Money</title>
+    <link rel="stylesheet" href="navigationStyles.css">
+    <link rel="stylesheet" href="sendMoneyStyles.css">
+</head>
+<body>
+
+<div class="nav-container">
+    <button id="homeButton" onclick="goHome()">Home</button>
+
+    <!-- USER Buttons -->
+    <!-- <button id="depositButton">Deposit</button> -->
+    <!-- <button id="withdrawButton">Withdraw</button> -->
+    <button id="balanceButton" onclick="balance()">Balance</button>
+    <button id="transactionsButton" onclick="transactions()">Transactions</button>
+    <button id="sendMoneyButton" onclick="searchRecipient()">Send Money</button>
+
+    <!-- ADMIN Buttons -->
+    <button id="allUsersButton" onclick="users()">All Users</button>
+    <button id="allTransactionsButton" onclick="transactions()">All Transactions</button>
+
+    <button class="changePassButton" onclick="password()">Change Password</button>
+    <button class="logout-button" onclick="logout()">Logout</button>
+</div>
+
+<div class="send-container">
+    <h2>Send Money</h2>
+
+    <p><strong>Sending to:</strong> <span id="recipientContact"></span></p>
+
+    <form id="sendForm">
+        <label for="amount">Amount</label>
+        <input type="number" id="amount" min="1" placeholder="Enter amount" required>
+        <span id="errorMessage" class="error-message"></span>
+        <p>Remaining Balance:<span id="senderBalance"></span></p>
+        <button type="submit" id="sendBtn">Send Money</button>
+    </form>
+
+    <div id="transactionInfo" class="transaction-info" style="display: none;">
+        <p id="successMessage" class="success-message"></p>
+        <p><strong>Full Name:</strong> <span id="recipientFullName"></span></p>
+        <p><strong>Contact Number:</strong> <span id="recipientContactNumber"></span></p>
+        <p><strong>Amount:</strong> <span id="sentAmount"></span></p>
+        <p><strong>Transaction Time:</strong> <span id="transactionTime"></span></p>
+    </div>
+</div>
+
+<script src="navigationScript.js"></script>
+<script src="sendMoneyScript.js"></script>
+</body>
+</html>

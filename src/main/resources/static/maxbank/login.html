@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="loginStyles.css">
+</head>
+<body>
+<div class="login-container">
+    <h1>MaxBank</h1>
+    <h2>Login</h2>
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p class="signup-prompt">
+        Don't have an account yet?
+        <a href="#" onclick="signup()" class="signup-link">Create one now</a>
+    </p>
+</div>
+<script src="loginScript.js"></script>
+</body>
+</html>

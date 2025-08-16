@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balance Page</title>
+    <link rel="stylesheet" href="navigationStyles.css">
+    <link rel="stylesheet" href="balanceStyles.css">
+</head>
+<body>
+
+<div class="nav-container">
+    <button id="homeButton" onclick="goHome()">Home</button>
+
+    <!-- USER Buttons -->
+    <!-- <button id="depositButton">Deposit</button> -->
+    <!-- <button id="withdrawButton">Withdraw</button> -->
+    <button id="balanceButton" onclick="balance()">Balance</button>
+    <button id="transactionsButton" onclick="transactions()">Transactions</button>
+    <button id="sendMoneyButton" onclick="searchRecipient()">Send Money</button>
+
+    <!-- ADMIN Buttons -->
+    <button id="allUsersButton" onclick="users()">All Users</button>
+    <button id="allTransactionsButton" onclick="transactions()">All Transactions</button>
+
+    <button class="changePassButton" onclick="password()">Change Password</button>
+    <button class="logout-button" onclick="logout()">Logout</button>
+</div>
+
+<div class="balance-container">
+    <h2>Your Balance</h2>
+    <p><strong>Username:</strong> <span id="userName">Loading...</span></p>
+    <p><strong>Full Name:</strong> <span id="fullName">Loading...</span></p>
+    <p><strong>Balance:</strong> <span id="balance">Loading...</span></p>
+</div>
+
+<script src="navigationScript.js"></script>
+<script src="balanceScript.js"></script>
+
+</body>
+</html>

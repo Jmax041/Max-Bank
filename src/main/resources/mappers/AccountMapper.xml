@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.max.bank.mapper.AccountMapper">
+
+    <resultMap id="UserResultMap" type="com.max.bank.model.User">
+        <id column="id" property="id" />
+        <result column="email" property="email" />
+        <result column="password" property="password"/>
+        <result column="role" property="role"/>
+    </resultMap>
+
+    <insert id="signUp" parameterType="com.max.bank.model.User" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO User (email, password, role)
+        VALUES (#{email}, #{password}, #{role})
+    </insert>
+
+    <select id="checkIfUserExistsByEmail" resultType="int">
+        SELECT COUNT(id)
+        FROM User
+        WHERE email = #{email}
+    </select>
+
+    <insert id="inputUserInfo" parameterType="com.max.bank.model.UserInformation" keyProperty="id" keyColumn="id" useGeneratedKeys="true">
+        INSERT INTO UserInformation (id, user_name, full_name, address, contact_number, balance)
+        VALUES (#{id}, #{userName}, #{fullName}, #{address}, #{contactNumber}, #{balance})
+    </insert>
+
+    <select id="checkIfUserExistsById" resultType="int">
+        SELECT COUNT(id)
+        FROM UserInformation
+        WHERE id = #{id}
+    </select>
+
+    <select id="checkIfUserExistsByUserName" resultType="int">
+        SELECT COUNT(id)
+        FROM UserInformation
+        WHERE user_name = #{userName}
+    </select>
+
+    <select id="checkIfUserExistsByContactNumber" resultType="int">
+        SELECT COUNT(id)
+        FROM UserInformation
+        WHERE contact_number = #{contactNumber}
+    </select>
+
+    <select id="getUserByEmail" resultMap="UserResultMap">
+        SELECT id, email, password, role
+        FROM User
+        WHERE email = #{email}
+    </select>
+
+    <select id="getUserBalanceById" resultType="java.lang.Double">
+        SELECT balance
+        FROM UserInformation
+        WHERE id = #{id}
+    </select>
+
+    <select id="getUserInformationById" resultType="com.max.bank.dto.response.GetUserNameBalanceResponse">
+        SELECT user_name, full_name, balance
+        FROM UserInformation
+        WHERE id = #{id}
+    </select>
+
+    <select id="getUserTransactionByUserId" resultType="com.max.bank.dto.UserTransactionDTO">
+        SELECT id, current_balance, amount, new_balance, transaction_time, transaction_type, remarks
+        FROM UserTransaction
+        WHERE user_id = #{id}
+        ORDER BY id DESC
+    </select>
+
+    <update id="updateUserBalance" parameterType="com.max.bank.dto.request.UpdateUserBalanceRequest" keyProperty="id" keyColumn="id">
+        UPDATE UserInformation
+        SET balance = #{newBalance}
+        WHERE id = #{id}
+    </update>
+
+    <insert id="newTransaction" parameterType="com.max.bank.model.UserTransaction">
+        INSERT INTO UserTransaction (user_id, current_balance, amount, new_balance, transaction_time, transaction_type, remarks)
+        VALUES (#{userId}, #{currentBalance}, #{amount}, #{newBalance}, #{transactionTime}, #{transactionType}, #{remarks})
+    </insert>
+
+    <select id="getLatestTransactionByUserId" resultType="com.max.bank.dto.response.TransactionResponse">
+        SELECT id, amount, new_balance, transaction_time, transaction_type
+        FROM UserTransaction
+        WHERE user_id = #{id}
+        ORDER BY transaction_time DESC
+        LIMIT 1
+    </select>
+
+    <select id="getLatestTransactionIdBySenderId" resultType="java.lang.Long">
+        SELECT id
+        FROM UserTransaction
+        WHERE user_id = #{id}
+        ORDER BY transaction_time DESC
+        LIMIT 1
+    </select>
+
+    <select id="getUserNameByContactNumber" resultType="java.lang.String">
+        SELECT full_name
+        FROM UserInformation
+        WHERE contact_number = #{contactNumber}
+    </select>
+
+    <select id="getUserIdByNameContact" resultType="java.lang.Long">
+        SELECT id
+        FROM UserInformation
+        WHERE full_name = #{fullName} AND contact_number = #{contactNumber}
+    </select>
+
+    <select id="getUserContactById" resultType="java.lang.String">
+        SELECT contact_number
+        FROM UserInformation
+        WHERE id = #{id}
+    </select>
+
+    <select id="getUserPasswordById" resultType="java.lang.String">
+        SELECT password
+        FROM User
+        WHERE id = #{id}
+    </select>
+
+    <update id="updateUserPasswordById" parameterType="com.max.bank.dto.request.UpdateUserPasswordByIdRequest" keyProperty="id" keyColumn="id">
+        UPDATE User
+        SET password = #{password}
+        WHERE id = #{id}
+    </update>
+
+</mapper>

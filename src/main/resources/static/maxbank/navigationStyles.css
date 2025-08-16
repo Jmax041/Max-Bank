@@ -1,0 +1,31 @@
+/* Navigation Container (Left Sidebar) */
+.nav-container {
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0,0,1,0.1);
+    display: flex;
+    flex-direction: column; /* Stack buttons */
+    align-items: center;
+    width: 250px;
+    min-height: fit-content; /* Full height minus some spacing */
+    position: absolute;
+    left: 20px; /* Push to the left */
+}
+
+/* Styling for Buttons */
+button {
+    padding: 10px 15px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    width: 100%; /* Make buttons full-width */
+    margin: 5px 0; /* Add spacing between buttons */
+}
+
+/* Hover Effect */
+button:hover {
+    background-color: #0056b3;
+}
+
